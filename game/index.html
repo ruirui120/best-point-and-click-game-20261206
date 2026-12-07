@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1c1b">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/office.css">
+  <link rel="stylesheet" href="src/closeups.css">
+  <title>Moth Post · The Lantern Office</title>
+  <script defer src="src/illustrations.js"></script>
+  <script defer src="src/dialogue.js"></script>
+  <script defer src="src/world.js"></script>
+  <script defer src="src/sound.js"></script>
+  <script defer src="src/closeups.js"></script>
+  <script defer src="src/render.js"></script>
+  <script defer src="src/input.js"></script>
+</head>
+<body>
+  <main class="office">
+    <header class="masthead">
+      <div class="brand"><span data-icon="moth" aria-hidden="true"></span><h1>Moth Post</h1></div>
+      <div class="header-tools">
+        <button class="notes-control" id="open-notes"><span data-icon="book"></span><span>Field notes</span></button>
+        <span class="divider"></span>
+        <button class="sound-control" id="sound" aria-label="Mute sound" aria-pressed="true"></button>
+        <button class="help-control" id="help" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <section class="scene" id="scene" aria-labelledby="location">
+      <div class="panorama" id="panorama">
+        <img class="painting" id="painting" src="art/lantern-office.webp" alt="Rue leans on a wooden post office counter, between a brass sorting press and Purl, a rose-winged courier moth.">
+        <span class="lamp-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div id="hotspots"></div>
+      </div>
+      <div class="scene-shade"></div>
+      <div class="scene-heading">
+        <div class="eyebrow chapter"><span class="gold-line"></span><span id="chapter">Chapter I</span></div>
+        <h2 id="location">The Lantern Office</h2>
+      </div>
+      <div class="shift"><span data-icon="moon"></span><span id="shift-name">Night shift</span></div>
+      <div id="flight-message" hidden></div>
+      <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="dialogue" aria-label="Dialogue">
+      <div class="speaker-stamp" id="speaker-stamp" aria-hidden="true"><div class="portrait"></div></div>
+      <div class="speech" aria-live="polite" aria-atomic="true">
+        <div class="byline"><strong id="speaker">Rue</strong><i></i><span id="role">Night clerk</span></div>
+        <p id="line">The sea took Bellwether Street years ago. Tonight, a letter came for it.</p>
+      </div>
+      <button class="dialogue-action" id="next"></button>
+    </section>
+
+    <section class="desk" aria-label="Mailbag and delivery progress">
+      <div class="bag">
+        <div class="bag-heading"><h2><span data-icon="bag"></span>Mailbag</h2><span class="item-total" id="item-total"></span></div>
+        <div id="inventory" class="inventory" role="group" aria-label="Mailbag items"></div>
+      </div>
+      <aside class="delivery">
+        <div class="delivery-heading"><span data-icon="quill"></span><span>Current delivery</span></div>
+        <h3 id="objective"></h3>
+        <div class="route-meter" id="route-meter" aria-label="Delivery progress"></div>
+      </aside>
+    </section>
+    <footer><div class="footer-controls"><span><span data-icon="pointer"></span>Click to interact</span><i></i><span><kbd>Tab</kbd> Navigate</span><i></i><span><kbd>Enter</kbd> Use</span></div><span class="station"><span class="station-dot"></span><span id="station-label">Bellwether Harbor</span></span></footer>
+  </main>
+  <dialog id="closeup" aria-labelledby="closeup-title">
+    <div id="closeup-inner"></div>
+  </dialog>
+</body>
+</html>
